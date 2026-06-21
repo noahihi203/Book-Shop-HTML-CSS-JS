@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pages & Co. — Independent Bookshop</title>
+  <meta name="description" content="An independent bookshop for readers who like to take their time. Open since 1998." />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+</head>
+<body>
+
+  <!-- ============ NAVIGATION ============ -->
+  <header>
+    <nav class="nav">
+      <div class="nav__inner">
+        <button class="nav__hamburger" id="hamburgerBtn" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+
+        <a href="#" class="nav__logo" data-page="home">
+          <div class="nav__logo-icon">P</div>
+          Pages & Co.
+        </a>
+
+        <ul class="nav__links">
+          <li><a class="nav__link" data-page="home">Home</a></li>
+          <li><a class="nav__link" data-page="list">Shop All</a></li>
+          <li><a class="nav__link" data-page="list" data-filter="Fiction">Fiction</a></li>
+          <li><a class="nav__link" data-page="list" data-filter="Mystery">Mystery</a></li>
+          <li><a class="nav__link" data-page="list" data-filter="Children">Children</a></li>
+          <li><a class="nav__link" data-page="list" data-filter="Poetry">Poetry</a></li>
+        </ul>
+
+        <div class="nav__actions">
+          <div class="nav__search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input class="nav__search-input" type="text" placeholder="Search titles, authors..." id="searchInput" />
+          </div>
+          <button class="btn--signin" id="signinBtn">Sign in</button>
+          <button class="btn--bag" id="bagBtn">
+            Bag
+            <span class="btn--bag__count" id="bagCount">0</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="nav__mobile-menu" id="mobileMenu">
+        <a class="nav__link" data-page="home">Home</a>
+        <a class="nav__link" data-page="list">Shop All</a>
+        <a class="nav__link" data-page="list" data-filter="Fiction">Fiction</a>
+        <a class="nav__link" data-page="list" data-filter="Mystery">Mystery</a>
+        <a class="nav__link" data-page="list" data-filter="Children">Children</a>
+        <a class="nav__link" data-page="list" data-filter="Poetry">Poetry</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ============ HOME PAGE ============ -->
+  <main>
+    <div class="page-view is-active" id="page-home">
+
+      <!-- Hero Slider -->
+      <section class="hero" aria-label="Featured collections">
+        <div class="hero__slider" id="heroSlider">
+
+          <div class="hero__slide hero__slide--1 is-active">
+            <div class="hero__content">
+              <p class="hero__eyebrow">Staff Favourites</p>
+              <h1 class="hero__title">The shelves we keep coming back to</h1>
+              <p class="hero__desc">Our booksellers pick the titles they can't stop pressing into customers' hands.</p>
+              <a class="btn--hero" data-page="list">Browse bestsellers</a>
+            </div>
+          </div>
+
+          <div class="hero__slide hero__slide--2">
+            <div class="hero__content">
+              <p class="hero__eyebrow">New Arrivals</p>
+              <h1 class="hero__title">Fresh off the press this season</h1>
+              <p class="hero__desc">The newest voices and the stories you haven't found yet — first look, every week.</p>
+              <a class="btn--hero" data-page="list">Explore new arrivals</a>
+            </div>
+          </div>
+
+          <div class="hero__slide hero__slide--3">
+            <div class="hero__content">
+              <p class="hero__eyebrow">The Reading Room</p>
+              <h1 class="hero__title">One book, handpicked just for you</h1>
+              <p class="hero__desc">Join our weekly letter — one recommendation, no noise, straight to your inbox.</p>
+              <a class="btn--hero" href="#newsletter">Join for free</a>
+            </div>
+          </div>
+
+          <button class="hero__nav-btn hero__nav-btn--prev" id="heroPrev" aria-label="Previous">&#8249;</button>
+          <button class="hero__nav-btn hero__nav-btn--next" id="heroNext" aria-label="Next">&#8250;</button>
+
+          <div class="hero__dots" id="heroDots">
+            <span class="hero__dot is-active" data-index="0"></span>
+            <span class="hero__dot" data-index="1"></span>
+            <span class="hero__dot" data-index="2"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Browse by Genre -->
+      <section class="section" aria-labelledby="genreTitle">
+        <div class="section__header">
+          <p class="section__eyebrow">Find your shelf</p>
+          <h2 class="section__title" id="genreTitle">Browse by genre</h2>
+        </div>
+        <div class="genres__grid">
+          <div class="genre-card genre-card--fiction" data-page="list" data-filter="Fiction" role="button" tabindex="0">
+            <span class="genre-card__name">Fiction</span>
+            <span class="genre-card__count">3 titles</span>
+          </div>
+          <div class="genre-card genre-card--mystery" data-page="list" data-filter="Mystery" role="button" tabindex="0">
+            <span class="genre-card__name">Mystery</span>
+            <span class="genre-card__count">2 titles</span>
+          </div>
+          <div class="genre-card genre-card--scifi" data-page="list" data-filter="Sci-Fi" role="button" tabindex="0">
+            <span class="genre-card__name">Sci-Fi</span>
+            <span class="genre-card__count">2 titles</span>
+          </div>
+          <div class="genre-card genre-card--poetry" data-page="list" data-filter="Poetry" role="button" tabindex="0">
+            <span class="genre-card__name">Poetry</span>
+            <span class="genre-card__count">2 titles</span>
+          </div>
+          <div class="genre-card genre-card--children" data-page="list" data-filter="Children" role="button" tabindex="0">
+            <span class="genre-card__name">Children</span>
+            <span class="genre-card__count">2 titles</span>
+          </div>
+          <div class="genre-card genre-card--nonfiction" data-page="list" data-filter="Non-fiction" role="button" tabindex="0">
+            <span class="genre-card__name">Non-fiction</span>
+            <span class="genre-card__count">2 titles</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured This Month -->
+      <section class="section" aria-labelledby="featuredTitle">
+        <div class="section__header section__header-row">
+          <div>
+            <p class="section__eyebrow">Editor's Picks</p>
+            <h2 class="section__title" id="featuredTitle">Featured this month</h2>
+          </div>
+          <a class="link--viewall" data-page="list">View all &rarr;</a>
+        </div>
+        <div class="books__grid" id="featuredGrid"></div>
+      </section>
+
+      <!-- Promo Banner -->
+      <div class="promo-banner">
+        <div class="promo-banner__inner">
+          <div>
+            <p class="promo-banner__eyebrow">The Reading Room</p>
+            <h2 class="promo-banner__title">Free shipping on every order over $35</h2>
+            <p class="promo-banner__desc">Plus 15% off your first month and a weekly recommendation picked just for you.</p>
+          </div>
+          <button class="btn--gold">Join free</button>
+        </div>
+      </div>
+
+      <!-- Bestsellers -->
+      <section class="section" aria-labelledby="bestsellersTitle">
+        <div class="section__header section__header-row">
+          <div>
+            <p class="section__eyebrow">Most Loved</p>
+            <h2 class="section__title" id="bestsellersTitle">Bestsellers</h2>
+          </div>
+          <a class="link--viewall" data-page="list">View all &rarr;</a>
+        </div>
+        <div class="books__grid books__grid--4col" id="bestsellersGrid"></div>
+      </section>
+
+      <!-- New Arrivals -->
+      <section class="section" aria-labelledby="newArrivalsTitle">
+        <div class="section__header section__header-row">
+          <div>
+            <p class="section__eyebrow">Hot Off the Press</p>
+            <h2 class="section__title" id="newArrivalsTitle">New arrivals</h2>
+          </div>
+          <a class="link--viewall" data-page="list">View all &rarr;</a>
+        </div>
+        <div class="books__grid books__grid--4col" id="newArrivalsGrid"></div>
+      </section>
+
+    </div>
+
+    <!-- ============ LIST PAGE ============ -->
+    <div class="page-view" id="page-list">
+      <div class="page-header">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a data-page="home">Home</a>
+          <span>/</span>
+          <span>Books</span>
+        </nav>
+        <h1 class="page-title" id="listPageTitle">All books</h1>
+        <p class="page-subtitle" id="listPageSubtitle">14 titles in the collection</p>
+      </div>
+
+      <div class="list-controls">
+        <div class="filter-tabs" id="filterTabs">
+          <button class="filter-tab is-active" data-filter="All">All</button>
+          <button class="filter-tab" data-filter="Fiction">Fiction</button>
+          <button class="filter-tab" data-filter="Mystery">Mystery</button>
+          <button class="filter-tab" data-filter="Sci-Fi">Sci-Fi</button>
+          <button class="filter-tab" data-filter="Non-fiction">Non-fiction</button>
+          <button class="filter-tab" data-filter="Poetry">Poetry</button>
+          <button class="filter-tab" data-filter="Children">Children</button>
+          <button class="filter-tab" data-filter="Biography">Biography</button>
+        </div>
+        <select class="sort-select" id="sortSelect">
+          <option value="featured">Featured</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="rating">Rating</option>
+          <option value="newest">Newest</option>
+        </select>
+      </div>
+
+      <div class="list-grid" id="listGrid"></div>
+    </div>
+
+    <!-- ============ DETAIL PAGE ============ -->
+    <div class="page-view" id="page-detail">
+      <div class="page-header">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a data-page="home">Home</a>
+          <span>/</span>
+          <a data-page="list">Books</a>
+          <span>/</span>
+          <span id="detailBreadcrumb">Book Title</span>
+        </nav>
+      </div>
+
+      <div class="detail">
+        <div class="detail__cover cover--green" id="detailCover">
+          <div class="detail__cover-text">
+            <div class="detail__cover-title" id="detailCoverTitle">Title</div>
+            <div class="detail__cover-author" id="detailCoverAuthor">Author</div>
+          </div>
+        </div>
+        <div class="detail__body">
+          <span class="detail__genre-tag" id="detailGenre">Fiction</span>
+          <h1 class="detail__title" id="detailTitle">Title</h1>
+          <p class="detail__author">by <a id="detailAuthor">Author</a></p>
+          <div class="detail__meta-row">
+            <div class="detail__rating">
+              <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <span id="detailRating">4.6</span>
+            </div>
+            <span id="detailPages">312 pages</span>
+            <span>•</span>
+            <span id="detailYear">2023</span>
+          </div>
+
+          <div>
+            <span class="detail__price" id="detailPrice">$18.00</span>
+            <span class="detail__price-original" id="detailOriginalPrice">$24.00</span>
+          </div>
+
+          <p class="detail__desc" id="detailDesc">Description here.</p>
+
+          <div class="detail__actions">
+            <button class="btn--add-to-bag" id="detailAddBtn">
+              Add to bag — <span id="detailBtnPrice">$18.00</span>
+            </button>
+            <button class="btn--wishlist" id="wishlistBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+              </svg>
+              Wishlist
+            </button>
+          </div>
+
+          <div class="detail__specs">
+            <div>
+              <p class="detail__spec-label">Format</p>
+              <p class="detail__spec-value" id="detailFormat">Paperback</p>
+            </div>
+            <div>
+              <p class="detail__spec-label">Pages</p>
+              <p class="detail__spec-value" id="detailPagesSpec">312</p>
+            </div>
+            <div>
+              <p class="detail__spec-label">Published</p>
+              <p class="detail__spec-value" id="detailPublished">2023</p>
+            </div>
+            <div>
+              <p class="detail__spec-label">Publisher</p>
+              <p class="detail__spec-value" id="detailPublisher">Harbor &amp; Vale</p>
+            </div>
+            <div>
+              <p class="detail__spec-label">Language</p>
+              <p class="detail__spec-value">English</p>
+            </div>
+            <div>
+              <p class="detail__spec-label">ISBN</p>
+              <p class="detail__spec-value" id="detailISBN">978-1-23456-001-2</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- You may also like -->
+      <section class="section" aria-labelledby="alsoLikeTitle">
+        <div class="section__header">
+          <h2 class="section__title" id="alsoLikeTitle">You may also like</h2>
+        </div>
+        <div class="books__grid books__grid--4col" id="alsoLikeGrid"></div>
+      </section>
+    </div>
+
+    <!-- ============ BAG PAGE ============ -->
+    <div class="page-view" id="page-bag">
+      <div class="bag__header">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a data-page="home">Home</a>
+          <span>/</span>
+          <span>Bag</span>
+        </nav>
+      </div>
+      <div class="bag">
+        <div class="bag__left">
+          <h1 class="bag__title">Your bag</h1>
+          <div id="bagItems"></div>
+          <p id="bagEmpty" style="color:var(--text-muted);font-size:15px;display:none">
+            Your bag is empty. <a data-page="list" style="color:var(--accent-red);cursor:pointer">Browse books →</a>
+          </p>
+        </div>
+        <aside>
+          <div class="order-summary">
+            <h2 class="order-summary__title">Order summary</h2>
+            <div class="order-summary__row">
+              <span id="subtotalLabel">Subtotal (0 items)</span>
+              <span id="subtotalValue">$0.00</span>
+            </div>
+            <div class="order-summary__row">
+              <span>Shipping</span>
+              <span id="shippingValue">Free</span>
+            </div>
+            <hr class="order-summary__divider" />
+            <div class="order-summary__total">
+              <span>Total</span>
+              <span class="order-summary__total-price" id="totalValue">$0.00</span>
+            </div>
+            <button class="btn--checkout" id="checkoutBtn">Checkout</button>
+            <p class="order-summary__note">You'll be asked to <a id="signinFromBag">sign in</a> to complete your order.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <div class="footer__brand-logo">
+          <div class="footer__brand-icon">P</div>
+          Pages & Co.
+        </div>
+        <p class="footer__brand-desc">An independent bookshop for readers who like to take their time. Open since 1998.</p>
+        <div class="footer__social">
+          <a class="footer__social-link" aria-label="LinkedIn">in</a>
+          <a class="footer__social-link" aria-label="X (Twitter)">𝕏</a>
+          <a class="footer__social-link" aria-label="Facebook">f</a>
+        </div>
+      </div>
+
+      <div>
+        <p class="footer__col-title">Shop</p>
+        <ul class="footer__col-links">
+          <li><a class="footer__col-link" data-page="list">New arrivals</a></li>
+          <li><a class="footer__col-link" data-page="list">Bestsellers</a></li>
+          <li><a class="footer__col-link" data-page="list" data-filter="Fiction">Fiction</a></li>
+          <li><a class="footer__col-link" data-page="list" data-filter="Children">Children</a></li>
+          <li><a class="footer__col-link">Gift cards</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="footer__col-title">About</p>
+        <ul class="footer__col-links">
+          <li><a class="footer__col-link">Our story</a></li>
+          <li><a class="footer__col-link">Events</a></li>
+          <li><a class="footer__col-link">Visit the shop</a></li>
+          <li><a class="footer__col-link">Journal</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="footer__col-title">Help</p>
+        <ul class="footer__col-links">
+          <li><a class="footer__col-link">Shipping</a></li>
+          <li><a class="footer__col-link">Returns</a></li>
+          <li><a class="footer__col-link">FAQ</a></li>
+          <li><a class="footer__col-link">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__newsletter" id="newsletter">
+        <p class="footer__newsletter-title">The Reading Room</p>
+        <p class="footer__newsletter-desc">One handpicked recommendation in your inbox each week.</p>
+        <div class="footer__newsletter-form">
+          <input class="footer__newsletter-input" type="email" placeholder="Email address" />
+          <button class="btn--join">Join</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <span>&copy; 2026 Pages & Co. &nbsp;&middot;&nbsp; <a href="#">Privacy</a> &nbsp;&middot;&nbsp; <a href="#">Terms</a></span>
+      <span>Free shipping on orders over $35</span>
+    </div>
+  </footer>
+
+  <!-- ============ LOGIN MODAL ============ -->
+  <div class="modal-overlay" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <button class="modal__close" id="modalClose" aria-label="Close">&times;</button>
+      <div class="modal__logo">P</div>
+      <h2 class="modal__title" id="modalTitle">Welcome back</h2>
+      <p class="modal__subtitle">Sign in to access your bag, orders and wishlist.</p>
+      <div class="form-group">
+        <label class="form-label" for="emailInput">Email</label>
+        <input class="form-input" type="email" id="emailInput" placeholder="you@example.com" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="passwordInput">Password</label>
+        <input class="form-input" type="password" id="passwordInput" placeholder="••••••••" />
+      </div>
+      <button class="btn--signin-modal" id="signInModalBtn">Sign in</button>
+      <p class="modal__footer">New here? <a href="#">Create an account</a></p>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <div class="toast__icon">✓</div>
+    <span id="toastMsg">Added to bag</span>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
